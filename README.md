@@ -18,3 +18,7 @@ O texto dos CPCs tem direitos autorais da Fundação IFRS e não é publicado aq
 Os dados de estudo ficam só no navegador de quem usa. A chave da IA é de cada pessoa e nunca vem para este repositório. Não envie apostilas, backups ou chaves.
 
 Feito por HAlexandre. [LinkedIn](https://www.linkedin.com/in/herbert-lemos/)
+
+## Antes de publicar uma mudança
+
+O código da página fica em `app.js`. Depois de mudar qualquer `.js`, rode `node testes/site.js --grava` (atualiza a versão no endereço) e os testes `node testes/calculo.js 500` e `node testes/contas.js 500`. O GitHub repete esses testes sozinho a cada envio. O texto integral de normas com direitos autorais nunca entra aqui.

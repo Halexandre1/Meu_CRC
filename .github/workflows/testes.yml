@@ -1,0 +1,16 @@
+name: Testes
+on:
+  push:
+    paths: ['**.js', 'index.html', 'dados/**', '.github/workflows/testes.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node testes/calculo.js 500
+      - run: node testes/contas.js 500
+      - run: node testes/site.js

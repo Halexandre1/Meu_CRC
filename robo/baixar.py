@@ -15,6 +15,7 @@ def baixar(url, arq):
     return arq
 
 def gravar(p, obj): p.write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+LEITOR = 2  # aumente quando leis.py mudar a forma de ler
 status = {'data': HOJE, 'leis': {}, 'provas': {}}
 
 for k, (curto, nome, mat, url, faixas, ultimo) in LEIS.items():
@@ -32,8 +33,8 @@ for k, (curto, nome, mat, url, faixas, ultimo) in LEIS.items():
         mudou = None
         if destino.exists():
             v = json.loads(destino.read_text('utf8')); mudou = v.get('mudou')
-            if v['marca'] != marca: mudou = HOJE
-        gravar(destino, {'id': k, 'curto': curto, 'nome': nome, 'mat': mat, 'url': url, 'marca': marca, 'mudou': mudou, 'artigos': arts})
+            if v['marca'] != marca and v.get('leitor') == LEITOR: mudou = HOJE  # leitor novo muda o texto gravado, não a lei
+        gravar(destino, {'id': k, 'curto': curto, 'nome': nome, 'mat': mat, 'url': url, 'marca': marca, 'leitor': LEITOR, 'mudou': mudou, 'artigos': arts})
         status['leis'][k] = {'ok': True, 'curto': curto, 'nome': nome, 'mat': mat, 'url': url, 'artigos': len(arts), 'mudou': mudou, 'sem': sorted(previstos-nums)}
     except Exception as e:
         status['leis'][k] = {'ok': False, 'curto': curto, 'nome': nome, 'mat': mat, 'url': url, 'erro': str(e)[:200]}

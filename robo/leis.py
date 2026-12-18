@@ -22,22 +22,34 @@ ART = re.compile(r'^Art(?:igo)?\s*\.?\s*(\d{1,3}(?:\.\d{3})|\d+)\s*[ºo°ª]?\s*
 TIT = re.compile(r'^(LIVRO|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|PARTE)\s+(?:[IVXLC]+\b|[ÚU]NIC|PRIMEIR|SEGUND|TERCEIR|QUART|COMPLEMENTAR|GERAL|ESPECIAL)', re.I)
 FIM = re.compile(r'^(Bras[íi]lia|Rio de Janeiro)\s*,\s*(\(?DF\)?,?\s*)?(em\s+)?\d{1,2}', re.I)
 
+NOTA = re.compile(r'^\(\s*(Revogad|Vetad)[^)]*\)\s*(\([^)]*\)\s*)*$', re.I)
+
+def tira(t):
+    cheio = bool(t.get_text(strip=True)); t.insert_before('\x02' if cheio else ''); t.decompose()
+
 def paragrafos(html):
     s = BeautifulSoup(html, 'lxml')
-    for t in s(['script', 'style', 'strike', 's', 'del', 'head']): t.decompose()
+    for t in s(['script', 'style', 'head']): t.decompose()
+    # o riscado sai, mas deixa uma marca para a nota "(Revogado pela Lei...)" não parecer do trecho de cima
+    for t in s(['strike', 's', 'del']):
+        if not t.decomposed: tira(t)
     for t in s.find_all(style=re.compile(r'line-through', re.I)):
-        if not t.decomposed: t.decompose()
+        if not t.decomposed: tira(t)
     for no in s.find_all(string=True):
         no.replace_with(re.sub(r'\s+', ' ', no.replace('\xa0', ' ')))
     BLOCO = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'tr', 'table', 'li', 'ul', 'ol', 'center', 'blockquote', 'div', 'dd', 'dt', 'dl', 'br', 'hr']
     for t in s.find_all(BLOCO):
         t.insert_before('\x01'); t.insert_after('\x01')
-    fora = []
+    fora, riscado = [], False
     for x in s.get_text('').split('\x01'):
+        marca = '\x02' in x; x = x.replace('\x02', '')
         x = re.sub(r'\s+', ' ', x).strip()
         x = re.sub(r'\s+([,.;:)])', r'\1', x); x = re.sub(r'\(\s+', '(', x)
         x = re.sub(r'(§+\s*\d+|[Aa]rts?\.\s*\d+|\bn)\s+([oº°])(?=[\s,.;])', r'\1\2', x)
-        if x: fora.append(x)
+        if not x: riscado = riscado or marca; continue
+        if NOTA.match(x) and (marca or riscado): x = 'Dispositivo revogado, retirado daqui: ' + x
+        riscado = False
+        fora.append(x)
     return fora
 
 def artigos(html, faixas=None, ultimo=9999):
