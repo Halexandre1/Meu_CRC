@@ -11,8 +11,12 @@ async function linhas(doc,aviso){const L=[];for(let p=1;p<=doc.numPages;p++){con
   g.sort((a,b)=>b.y-a.y);for(const l of g){l.p.sort((a,b)=>a[0]-b[0]);let t='',fim=null;for(const[x,s,w]of l.p){if(fim!=null&&x-fim>l.h*.18&&!/\s$/.test(t)&&!/^\s/.test(s))t+=' ';t+=s;fim=x+w}
     t=t.replace(/\s+/g,' ').trim();const mr=p<3&&!L.res&&t.match(/RESOLU[ÇC][ÃA]O CVM N\S*\s*(\d+)/i);if(mr)L.res=+mr[1];if(t&&!CAB.test(t))L.push({t,x:l.p[0][0],y:l.y,p,h:l.h})}
   pg.cleanup();aviso&&p%10===0&&aviso(p,doc.numPages)}return L}
+/* aviso de licença da Fundação IFRS, em inglês e português lado a lado: tem itens 1 a 7 próprios, que não são da norma */
+function semLicenca(L){const o=[];for(let i=0;i<L.length;i++){if(!/OPEN LICEN[CS]E AGREEMENT|^Copyright © IFRS Foundation/i.test(L[i].t)){o.push(L[i]);continue}
+    let f=-1;for(let j=i+1;j<L.length&&L[j].p<=L[i].p+4;j++)if(/negligence|neglig[êe]ncia|mediante solicita|from the Licensor|permissions@ifrs/i.test(L[j].t))f=j;
+    if(f<0){o.push(L[i]);continue}while(f+1<L.length&&L[f+1].p===L[f].p&&/^(outra forma|otherwise|solicita[çc][ãa]o|request)\b/i.test(L[f+1].t))f++;i=f}return o}
 /* devolve {res, artigos}. Um número só vira item se estiver na margem e seguir a ordem */
-function separa(L){const corpo=(()=>{let k=L.findIndex((l,i)=>i>5&&/^Anexo\s+.?A/i.test(l.t));return k<0?0:k})(),C=L.slice(corpo);
+function separa(L0){const L=semLicenca(L0);L.res=L0.res;const corpo=(()=>{let k=L.findIndex((l,i)=>i>5&&/^Anexo\s+.?A/i.test(l.t));return k<0?0:k})(),C=L.slice(corpo);
   const xs=C.map(l=>Math.round(l.x)).sort((a,b)=>a-b),mar=xs[Math.floor(xs.length*.03)]||0;
   const A=[];const pontos=C.filter(l=>l.x<mar+22&&/^\d{1,2}\.\d{1,2}(\.\d+)?[A-Z]{0,2}\s+[A-ZÀ-Ú]/.test(l.t)).length>50;let at=null,ult=null,cap='',ap=false,pend=null;
   for(const l of C){const t=l.t,m=t.match(ITEM),o=m&&ord(m[1]);
@@ -45,5 +49,5 @@ async function docx(buf){const b=new Uint8Array(buf),v=new DataView(buf),u16=i=>
       const par=[...x.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map(p=>[...p[0].matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>|<w:(?:tab|br)\b[^>]*\/>/g)].map(t=>t[1]??' ').join('').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()).filter(Boolean);
       const A=[];let t=[],n=0;const fecha=()=>{if(t.length){const k=A.length+1,c=Math.floor((k-1)/20)*20;A.push({n:String(k),c:`Trechos ${c+1} a ${c+20}`,t});t=[];n=0}};for(const p of par){t.push(p);n+=p.length;if(n>2500)fecha()}fecha();return{uni:'trecho',txt:par.slice(0,80).join(' '),artigos:A}}
     o+=46+nl+u16(o+30)+u16(o+32)}throw Error('não achei o texto dentro do arquivo')}
-G.IMPORTAR={linhas,separa,identifica,paginas,docx};if(typeof module!=='undefined')module.exports=G.IMPORTAR;
+G.IMPORTAR={semLicenca,linhas,separa,identifica,paginas,docx};if(typeof module!=='undefined')module.exports=G.IMPORTAR;
 })(typeof window!=='undefined'?window:globalThis);
