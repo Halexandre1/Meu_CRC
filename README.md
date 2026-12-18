@@ -5,6 +5,7 @@ App de estudo para o Exame de Suficiência do CFC.
 - **Plano** de 12 semanas, cronômetro, anotações e caderno de erros com revisão programada.
 - **Lei:** texto oficial do Planalto, com busca. Quando a IA responde, o app só mostra frases cuja citação existe no artigo.
 - **Simulado:** provas da FGV corrigidas pelo gabarito oficial e questões montadas do próprio texto da lei.
+- **Treinador de cálculo:** exercícios com números novos a cada vez, contas por fórmula (sem IA) e resolução passo a passo. As fórmulas ficam em `calculo.js`; para conferir todas, rode `node testes/calculo.js`.
 
 ## De onde vêm os dados
 
