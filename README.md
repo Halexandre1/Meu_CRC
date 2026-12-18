@@ -1,11 +1,15 @@
 # Meu CRC 2027
 
-App de estudo para o Exame de Suficiência do CFC: plano de 12 semanas, cronômetro por etapa, anotações, caderno de erros com revisão programada, dúvidas com IA e painel da meta de acertos.
+App de estudo para o Exame de Suficiência do CFC.
 
-- Funciona no navegador, em um único arquivo (`index.html`).
-- Os dados ficam só no navegador de quem usa. Faça backup em **Ajustes**.
-- A IA é opcional e usa a chave do Gemini de cada pessoa, que nunca vai para este repositório.
+- **Plano** de 12 semanas, cronômetro, anotações e caderno de erros com revisão programada.
+- **Lei:** texto oficial do Planalto, com busca. Quando a IA responde, o app só mostra frases cuja citação existe no artigo.
+- **Simulado:** provas da FGV corrigidas pelo gabarito oficial e questões montadas do próprio texto da lei.
 
-**Não envie para cá** as apostilas do curso, backups ou chaves.
+## De onde vêm os dados
+
+Toda segunda-feira, `robo/baixar.py` baixa as leis do [Planalto](https://www.planalto.gov.br) e os gabaritos da [FGV](https://conhecimento.fgv.br/exames/cfc-exame-de-suficiencia), confere e grava em `dados/`. Se uma fonte falhar, a versão anterior é mantida e `dados/status.json` registra o problema. Os cadernos de prova não são copiados: o app abre o PDF no site da FGV. O texto das leis não substitui o publicado no Diário Oficial.
+
+Os dados de estudo ficam só no navegador de quem usa. A chave da IA é de cada pessoa e nunca vem para este repositório. Não envie apostilas, backups ou chaves.
 
 Feito por HAlexandre. [LinkedIn](https://www.linkedin.com/in/herbert-lemos/)

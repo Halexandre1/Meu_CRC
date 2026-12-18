@@ -1,0 +1,164 @@
+{
+ "data": "2026-12-17",
+ "leis": {
+  "dl9295": {
+   "ok": true,
+   "curto": "DL 9.295/46",
+   "nome": "Decreto-Lei 9.295/1946: Conselhos de Contabilidade e exercício da profissão",
+   "mat": "Ética e Legislação Profissional",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del9295.htm",
+   "artigos": 37,
+   "mudou": null,
+   "sem": []
+  },
+  "l6404": {
+   "ok": true,
+   "curto": "Lei 6.404/76",
+   "nome": "Lei das Sociedades por Ações: exercício social, demonstrações, lucros, reservas e dividendos",
+   "mat": "Contabilidade Geral",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm",
+   "artigos": 103,
+   "mudou": null,
+   "sem": []
+  },
+  "ctn": {
+   "ok": true,
+   "curto": "CTN",
+   "nome": "Código Tributário Nacional (Lei 5.172/1966)",
+   "mat": "Direito e Legislação",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
+   "artigos": 231,
+   "mudou": null,
+   "sem": [
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    71,
+    72,
+    73
+   ]
+  },
+  "lc214": {
+   "ok": true,
+   "curto": "LC 214/25",
+   "nome": "Lei Complementar 214/2025: IBS, CBS e Imposto Seletivo",
+   "mat": "Direito e Legislação",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+   "artigos": 579,
+   "mudou": null,
+   "sem": [
+    217
+   ]
+  },
+  "lc123": {
+   "ok": true,
+   "curto": "LC 123/06",
+   "nome": "Estatuto da Microempresa e do Simples Nacional",
+   "mat": "Direito e Legislação",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+   "artigos": 133,
+   "mudou": null,
+   "sem": [
+    72
+   ]
+  },
+  "clt": {
+   "ok": true,
+   "curto": "CLT",
+   "nome": "Consolidação das Leis do Trabalho: partes mais ligadas ao Exame",
+   "mat": "Direito e Legislação",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+   "artigos": 152,
+   "mudou": null,
+   "sem": []
+  },
+  "cc": {
+   "ok": true,
+   "curto": "Código Civil",
+   "nome": "Código Civil: prova, empresa, sociedades e escrituração",
+   "mat": "Direito e Legislação",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+   "artigos": 285,
+   "mudou": null,
+   "sem": []
+  },
+  "cpc": {
+   "ok": true,
+   "curto": "Código de Processo Civil",
+   "nome": "Código de Processo Civil: impedimento, suspeição, perito e prova pericial",
+   "mat": "Perícia",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+   "artigos": 44,
+   "mudou": null,
+   "sem": []
+  },
+  "l4320": {
+   "ok": true,
+   "curto": "Lei 4.320/64",
+   "nome": "Normas de Direito Financeiro: orçamento, receita, despesa e balanços públicos",
+   "mat": "Setor Público",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm",
+   "artigos": 116,
+   "mudou": null,
+   "sem": []
+  },
+  "lrf": {
+   "ok": true,
+   "curto": "LRF",
+   "nome": "Lei de Responsabilidade Fiscal (LC 101/2000)",
+   "mat": "Setor Público",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm",
+   "artigos": 83,
+   "mudou": null,
+   "sem": []
+  },
+  "l14133": {
+   "ok": true,
+   "curto": "Lei 14.133/21",
+   "nome": "Lei de Licitações e Contratos",
+   "mat": "Direito e Legislação",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+   "artigos": 196,
+   "mudou": null,
+   "sem": []
+  }
+ },
+ "provas": {
+  "2026.3": {
+   "ok": true,
+   "tipo": "preliminar"
+  },
+  "2026.2": {
+   "ok": true,
+   "tipo": "definitivo"
+  },
+  "2026.1": {
+   "ok": true,
+   "tipo": "definitivo"
+  },
+  "2025.2": {
+   "ok": true,
+   "tipo": "definitivo"
+  },
+  "2025.1": {
+   "ok": true,
+   "tipo": "definitivo"
+  },
+  "2024.2": {
+   "ok": true,
+   "tipo": "definitivo"
+  },
+  "2024.1": {
+   "ok": true,
+   "tipo": "definitivo"
+  }
+ }
+}

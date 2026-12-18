@@ -1,0 +1,29 @@
+name: Atualizar leis e gabaritos
+on:
+  schedule:
+    - cron: '17 8 * * 1'   # toda segunda, 5h17 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['robo/**', '.github/workflows/atualizar.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: atualizar
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pip install -q beautifulsoup4 lxml
+      - run: python3 robo/baixar.py
+      - name: Gravar o que mudou
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          git config user.name "robo-meu-crc"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados
+          git diff --cached --quiet && exit 0
+          git commit -qm "Leis e gabaritos conferidos" && git pull -q --rebase && git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
