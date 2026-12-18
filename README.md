@@ -6,10 +6,13 @@ App de estudo para o Exame de Suficiência do CFC.
 - **Lei:** texto oficial do Planalto, com busca. Quando a IA responde, o app só mostra frases cuja citação existe no artigo.
 - **Simulado:** provas da FGV corrigidas pelo gabarito oficial e questões montadas do próprio texto da lei.
 - **Treinador de cálculo:** exercícios com números novos a cada vez, contas por fórmula (sem IA) e resolução passo a passo. As fórmulas ficam em `calculo.js`; para conferir todas, rode `node testes/calculo.js`.
+- **Guia das NBCs:** resumo próprio das normas mais ligadas ao Exame, com o item de cada ponto e as alterações posteriores (`dados/normas.json`).
 
 ## De onde vêm os dados
 
 Toda segunda-feira, `robo/baixar.py` baixa as leis do [Planalto](https://www.planalto.gov.br) e os gabaritos da [FGV](https://conhecimento.fgv.br/exames/cfc-exame-de-suficiencia), confere e grava em `dados/`. Se uma fonte falhar, a versão anterior é mantida e `dados/status.json` registra o problema. Os cadernos de prova não são copiados: o app abre o PDF no site da FGV. O texto das leis não substitui o publicado no Diário Oficial.
+
+O texto dos CPCs tem direitos autorais da Fundação IFRS e não é publicado aqui. Quem quiser o texto completo abre o PDF oficial da CVM no app: a leitura é feita no aparelho (`importar.js`) e fica só naquele navegador. O leitor de PDF é o [PDF.js](https://mozilla.github.io/pdf.js/), licença Apache 2.0. Não envie esses PDFs para este repositório.
 
 Os dados de estudo ficam só no navegador de quem usa. A chave da IA é de cada pessoa e nunca vem para este repositório. Não envie apostilas, backups ou chaves.
 
