@@ -49,5 +49,7 @@ async function docx(buf){const b=new Uint8Array(buf),v=new DataView(buf),u16=i=>
       const par=[...x.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map(p=>[...p[0].matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>|<w:(?:tab|br)\b[^>]*\/>/g)].map(t=>t[1]??' ').join('').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()).filter(Boolean);
       const A=[];let t=[],n=0;const fecha=()=>{if(t.length){const k=A.length+1,c=Math.floor((k-1)/20)*20;A.push({n:String(k),c:`Trechos ${c+1} a ${c+20}`,t});t=[];n=0}};for(const p of par){t.push(p);n+=p.length;if(n>2500)fecha()}fecha();return{uni:'trecho',txt:par.slice(0,80).join(' '),artigos:A}}
     o+=46+nl+u16(o+30)+u16(o+32)}throw Error('não achei o texto dentro do arquivo')}
-G.IMPORTAR={semLicenca,linhas,separa,identifica,paginas,docx};if(typeof module!=='undefined')module.exports=G.IMPORTAR;
+/* a publicação do CFC com todas as NBC TA (634 páginas, 2012) só serve para a TA 520: as outras mudaram depois */
+function coletanea(L){if(!/NBC TA 200 a 810/i.test(L.slice(0,160).map(l=>l.t).join(' ')))return null;const acha=n=>L.findIndex(l=>new RegExp('^RESOLU[ÇC][ÃA]O CFC N\\W{0,4}\\s*'+n+'/(20)?09','i').test(l.t)),a=acha('1\\.?221'),b=acha('1\\.?222');return a<0?[]:b>a?L.slice(a,b):L.slice(a).filter(l=>l.p<L[a].p+8)}
+G.IMPORTAR={coletanea,semLicenca,linhas,separa,identifica,paginas,docx};if(typeof module!=='undefined')module.exports=G.IMPORTAR;
 })(typeof window!=='undefined'?window:globalThis);
