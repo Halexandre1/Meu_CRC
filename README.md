@@ -6,6 +6,7 @@ App de estudo para o Exame de Suficiência do CFC.
 - **Lei:** texto oficial do Planalto, com busca. Quando a IA responde, o app só mostra frases cuja citação existe no artigo.
 - **Simulado:** provas da FGV corrigidas pelo gabarito oficial e questões montadas do próprio texto da lei.
 - **Treinador de cálculo:** exercícios com números novos a cada vez, contas por fórmula (sem IA) e resolução passo a passo. As fórmulas ficam em `calculo.js`; para conferir todas, rode `node testes/calculo.js`.
+- **Plano de contas:** consulta de contas por grupo e natureza (Lei 6.404, arts. 178 a 187), treino de classificação e de lançamentos, sem IA. Dados em `contas.js`; confira com `node testes/contas.js`.
 - **Guia das NBCs:** resumo próprio das normas mais ligadas ao Exame, com o item de cada ponto e as alterações posteriores (`dados/normas.json`).
 
 ## De onde vêm os dados
