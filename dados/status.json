@@ -1,5 +1,5 @@
 {
- "data": "2026-12-17",
+ "data": "2026-12-18",
  "leis": {
   "dl9295": {
    "ok": true,
@@ -8,6 +8,16 @@
    "mat": "Ética e Legislação Profissional",
    "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del9295.htm",
    "artigos": 37,
+   "mudou": null,
+   "sem": []
+  },
+  "dl1040": {
+   "ok": true,
+   "curto": "DL 1.040/69",
+   "nome": "Decreto-Lei 1.040/1969: composição e eleição dos Conselhos de Contabilidade",
+   "mat": "Ética e Legislação Profissional",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/1965-1988/Del1040compilado.htm",
+   "artigos": 11,
    "mudou": null,
    "sem": []
   },
