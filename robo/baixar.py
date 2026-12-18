@@ -39,6 +39,11 @@ for k, (curto, nome, mat, url, faixas, ultimo) in LEIS.items():
         status['leis'][k] = {'ok': False, 'curto': curto, 'nome': nome, 'mat': mat, 'url': url, 'erro': str(e)[:200]}
     if not LOCAL: time.sleep(1)
 
+# Normas do CFC: o site bloqueia o robô, então o arquivo é colocado à mão e mantido como está
+for arq in sorted((DADOS/'leis').glob('*.json')):
+    v = json.loads(arq.read_text('utf8'))
+    if v.get('fixa'): status['leis'][v['id']] = {'ok': True, 'fixa': True, 'curto': v['curto'], 'nome': v['nome'], 'mat': v['mat'], 'url': v['url'], 'artigos': len(v['artigos']), 'mudou': None, 'sem': []}
+
 # Provas: só link do caderno e gabarito oficial do tipo 1. O texto das questões não é copiado.
 F = 'https://conhecimento.fgv.br/sites/default/files/concursos/'
 EDICOES = ['2026.3', '2026.2', '2026.1', '2025.2', '2025.1', '2024.2', '2024.1']

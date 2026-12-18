@@ -129,6 +129,17 @@
    "artigos": 196,
    "mudou": null,
    "sem": []
+  },
+  "pg01": {
+   "ok": true,
+   "fixa": true,
+   "curto": "NBC PG 01",
+   "nome": "Código de Ética Profissional do Contador",
+   "mat": "Ética e Legislação Profissional",
+   "url": "https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/nbc-pg-geral/",
+   "artigos": 26,
+   "mudou": null,
+   "sem": []
   }
  },
  "provas": {
