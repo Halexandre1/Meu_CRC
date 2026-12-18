@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pip install -q beautifulsoup4 lxml
       - run: python3 robo/baixar.py
+      - run: python3 robo/vigia.py
       - name: Gravar o que mudou
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |

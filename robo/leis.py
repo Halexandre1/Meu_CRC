@@ -6,6 +6,7 @@ P = 'https://www.planalto.gov.br/ccivil_03/'
 # id: (nome curto, nome completo, matéria, url, faixas de artigos ou None para a lei inteira, último artigo esperado)
 LEIS = {
  'dl9295': ('DL 9.295/46', 'Decreto-Lei 9.295/1946: Conselhos de Contabilidade e exercício da profissão', 'Ética e Legislação Profissional', P+'decreto-lei/del9295.htm', None, 36),
+ 'dl1040': ('DL 1.040/69', 'Decreto-Lei 1.040/1969: composição e eleição dos Conselhos de Contabilidade', 'Ética e Legislação Profissional', P+'decreto-lei/1965-1988/Del1040compilado.htm', None, 11),
  'l6404': ('Lei 6.404/76', 'Lei das Sociedades por Ações: exercício social, demonstrações, lucros, reservas e dividendos', 'Contabilidade Geral', P+'leis/l6404compilada.htm', [(1, 45), (175, 205), (243, 264)], 264),
  'ctn': ('CTN', 'Código Tributário Nacional (Lei 5.172/1966)', 'Direito e Legislação', P+'leis/l5172compilado.htm', None, 218),
  'lc214': ('LC 214/25', 'Lei Complementar 214/2025: IBS, CBS e Imposto Seletivo', 'Direito e Legislação', P+'leis/lcp/lcp214.htm', None, 544),

@@ -3,7 +3,7 @@
    Nada é enviado nem publicado: o texto dos CPCs tem direitos autorais e fica só no navegador de quem abriu. */
 (function(G){
 const CAB=/^(COMISSÃO DE VALORES MOBILIÁRIOS$|Rua Sete de Setembro|Rua Cincinato|SCN Q|www\.(gov\.br\/)?cvm|https?:\/\/www\.(gov\.br\/)?cvm|RESOLUÇÃO CVM Nº \d+, DE|\d{1,3}$)/i;
-const ITEM=/^((?:B|C)?\d{1,3}(?:\.\d{1,2}){0,2}[A-Z]{0,2})\.?(?:\s+|$)(.*)$/;
+const ITEM=/^((?:B|C)?\d{1,3}(?:\.\d{1,2}){0,2}[A-Z]{0,2})(?:\.(?=[A-ZÀ-Ú][a-zà-ú ])|\.?(?:\s+|$))(.*)$/;
 const ord=i=>{const m=i.match(/^([BC]?)(\d+)(?:\.(\d+))?(?:\.(\d+))?([A-Z]*)$/);return m?[m[1]?m[1].charCodeAt(0):0,+m[2],+(m[3]||0),+(m[4]||0),m[5]?m[5].length*100+m[5].charCodeAt(m[5].length-1):0]:null};
 const maior=(a,b)=>{for(let i=0;i<5;i++)if(a[i]!==b[i])return a[i]>b[i];return false};
 async function linhas(doc,aviso){const L=[];for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),g=[];
@@ -28,5 +28,22 @@ function separa(L){const corpo=(()=>{let k=L.findIndex((l,i)=>i>5&&/^Anexo\s+.?A
   // anexos e modelos colados no fim de um item ficam só no PDF
   const corta=t=>{let n=0;const o=[];for(const x of t){if(n+x.length>8000){o.push((n<3000?x.slice(0,3000)+'... ':'')+'[Continua no PDF oficial]');break}o.push(x);n+=x.length}return o};
   return{res:L.res||null,artigos:A.map(a=>({n:a.n,c:a.c||'',t:corta(a.t.map(x=>x.replace(/\s+/g,' ').trim()))}))}}
-G.IMPORTAR={linhas,separa};if(typeof module!=='undefined')module.exports=G.IMPORTAR;
+/* qual norma é: a primeira citada no começo do arquivo. Devolve {id, rev} no padrão do catálogo */
+function identifica(txt){const t=txt.replace(/\s+/g,' ').slice(0,9000),A=[],poe=(i,id,rev)=>i>=0&&A.push({i,id,rev:rev?+rev:0});let m;
+  const R=/\b(?:NBC|ITP)\b[\s\/-]*(TSP|TASP|TAS|TDS|TA|TI|TP|PP|PG|PA|PO|TG)?[\s\/-]*(?:\(\s*R\s*(\d)\s*\)\s*)?(?:N\s*[.ºo°]+\s*)?(ESTRUTURA CONCEITUAL|\d{1,4}(?:\.\d{3})?)\s*(?:\(\s*R\s*(\d)\s*\))?/gi;
+  while(m=R.exec(t)){const itp=/^ITP/i.test(m[0]),sg=itp?'itp':(m[1]||'').toLowerCase();if(!sg)continue;const n=/^E/i.test(m[3])?'ec':String(+m[3].replace('.','')).padStart(2,'0');poe(m.index,sg+n,m[4]||m[2])}
+  const rc=/RESOLU[ÇC][ÃA]O\s+(?:CFC\s+)?N\s*[.ºo°]*\s*(\d\.?\d{3}|\d{3})/gi;while(m=rc.exec(t)){const n=m[1].replace('.','');poe(m.index,{986:'ti01',1221:'ta520'}[n]||'res'+n)}
+  m=t.match(/Manual de Contabilidade\s+Aplicada ao Setor P[úu]blico/i);if(m){const e=(t.match(/(\d{1,2})\s*ª\s*Edi[çc][ãa]o/i)||[])[1];A.push({i:m.index,id:'mcasp',rev:0,ed:e?+e:null})}
+  A.sort((x,y)=>x.i-y.i);return A}
+/* normas sem item padronizado ficam por página */
+function paginas(L){const P=new Map();for(const l of L){if(!P.has(l.p))P.set(l.p,[]);const a=P.get(l.p),u=a.length-1;if(u>=0&&!/[.;:!?)]$/.test(a[u])&&a[u].length<1500&&!/^(\d+[.)]|\([a-z]{1,2}\)|Art\.|§)/.test(l.t))a[u]+=(/-$/.test(a[u])?'':' ')+l.t;else a.push(l.t)}
+  return{uni:'página',artigos:[...P].map(([p,t])=>{const b=Math.floor((p-1)/20)*20;return{n:String(p),c:`Páginas ${b+1} a ${b+20}`,t}})}}
+/* Word (.docx): zip com o texto em word/document.xml */
+async function docx(buf){const b=new Uint8Array(buf),v=new DataView(buf),u16=i=>v.getUint16(i,true),u32=i=>v.getUint32(i,true);let f=b.length-22;while(f>=0&&u32(f)!==0x06054b50)f--;if(f<0)throw Error('não é um arquivo do Word válido');
+  let o=u32(f+16);for(let k=u16(f+10);k>0;k--){const nl=u16(o+28),nome=new TextDecoder().decode(b.subarray(o+46,o+46+nl));if(nome==='word/document.xml'){const q=u32(o+42),ini=q+30+u16(q+26)+u16(q+28),z=b.subarray(ini,ini+u32(o+20));
+      const x=u16(o+10)===0?new TextDecoder().decode(z):await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      const par=[...x.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map(p=>[...p[0].matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>|<w:(?:tab|br)\b[^>]*\/>/g)].map(t=>t[1]??' ').join('').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()).filter(Boolean);
+      const A=[];let t=[],n=0;const fecha=()=>{if(t.length){const k=A.length+1,c=Math.floor((k-1)/20)*20;A.push({n:String(k),c:`Trechos ${c+1} a ${c+20}`,t});t=[];n=0}};for(const p of par){t.push(p);n+=p.length;if(n>2500)fecha()}fecha();return{uni:'trecho',txt:par.slice(0,80).join(' '),artigos:A}}
+    o+=46+nl+u16(o+30)+u16(o+32)}throw Error('não achei o texto dentro do arquivo')}
+G.IMPORTAR={linhas,separa,identifica,paginas,docx};if(typeof module!=='undefined')module.exports=G.IMPORTAR;
 })(typeof window!=='undefined'?window:globalThis);

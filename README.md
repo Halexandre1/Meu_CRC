@@ -11,7 +11,7 @@ App de estudo para o Exame de Suficiência do CFC.
 
 ## De onde vêm os dados
 
-Toda segunda-feira, `robo/baixar.py` baixa as leis do [Planalto](https://www.planalto.gov.br) e os gabaritos da [FGV](https://conhecimento.fgv.br/exames/cfc-exame-de-suficiencia), confere e grava em `dados/`. Se uma fonte falhar, a versão anterior é mantida e `dados/status.json` registra o problema. Os cadernos de prova não são copiados: o app abre o PDF no site da FGV. O texto das leis não substitui o publicado no Diário Oficial.
+Toda segunda-feira, `robo/baixar.py` baixa as leis do [Planalto](https://www.planalto.gov.br) e os gabaritos da [FGV](https://conhecimento.fgv.br/exames/cfc-exame-de-suficiencia), confere e grava em `dados/`. Na mesma hora, `robo/vigia.py` procura resoluções novas da CVM que mexem em CPC e o edital do próximo exame, e registra o aviso em `dados/avisos.json`. A lista do que cada pessoa precisa baixar, com a versão em vigor, fica em `dados/pdfs.json`. Se uma fonte falhar, a versão anterior é mantida e `dados/status.json` registra o problema. Os cadernos de prova não são copiados: o app abre o PDF no site da FGV. O texto das leis não substitui o publicado no Diário Oficial.
 
 O texto dos CPCs tem direitos autorais da Fundação IFRS e não é publicado aqui. Quem quiser o texto completo abre o PDF oficial da CVM no app: a leitura é feita no aparelho (`importar.js`) e fica só naquele navegador. O leitor de PDF é o [PDF.js](https://mozilla.github.io/pdf.js/), licença Apache 2.0. Não envie esses PDFs para este repositório.
 
